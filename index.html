@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPulse: Fitness Tracker App Concept | Future Vision Enterprises</title>
+    <meta name="description" content="FitPulse is a fitness tracking mobile app concept designed and developed by Future Vision Enterprises.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blob b1"></div><div class="bg-blob b2"></div>
+
+    <main class="layout">
+        <section class="intro">
+            <span class="concept-badge"><i class="fa-solid fa-flask"></i> Concept project by Future Vision Enterprises</span>
+            <div class="logo"><span class="logo-mark"><i class="fa-solid fa-heart-pulse"></i></span> FitPulse</div>
+            <h1>Your personal fitness coach, <span>in your pocket.</span></h1>
+            <p>Track activity, follow guided workouts and see your progress grow, all in one beautifully simple app. Try the interactive prototype on the right.</p>
+            <ul class="features">
+                <li><i class="fa-solid fa-circle-notch"></i><div><strong>Activity rings</strong><span>Move, exercise and stand goals at a glance</span></div></li>
+                <li><i class="fa-solid fa-stopwatch"></i><div><strong>Guided workouts</strong><span>Live timer with step-by-step exercises</span></div></li>
+                <li><i class="fa-solid fa-chart-column"></i><div><strong>Smart insights</strong><span>Weekly and monthly progress charts</span></div></li>
+            </ul>
+            <div class="tech"><span>Flutter</span><span>Firebase</span><span>HealthKit</span><span>Google Fit</span></div>
+            <p class="hint"><i class="fa-solid fa-hand-pointer"></i> Tap around the phone, everything works.</p>
+        </section>
+
+        <section class="device-wrap">
+            <div class="phone" id="phone">
+                <div class="notch"></div>
+                <div class="status-bar"><span id="clock">9:41</span><span><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>
+
+                <div class="screens">
+                    <!-- HOME -->
+                    <div class="screen active" data-screen="home">
+                        <header class="app-head">
+                            <div><small id="today"></small><h2>Hi, Ayesha <span class="wave">👋</span></h2></div>
+                            <button class="avatar" data-go="profile">AK</button>
+                        </header>
+
+                        <div class="rings-card">
+                            <svg viewBox="0 0 120 120" class="rings" aria-label="Activity rings">
+                                <circle class="track" cx="60" cy="60" r="52"/><circle class="ring r-move" cx="60" cy="60" r="52" data-p="0.78"/>
+                                <circle class="track" cx="60" cy="60" r="40"/><circle class="ring r-ex" cx="60" cy="60" r="40" data-p="0.62"/>
+                                <circle class="track" cx="60" cy="60" r="28"/><circle class="ring r-stand" cx="60" cy="60" r="28" data-p="0.9"/>
+                            </svg>
+                            <ul class="ring-legend">
+                                <li><i class="dot move"></i><div><strong>468<small>/600 kcal</small></strong><span>Move</span></div></li>
+                                <li><i class="dot ex"></i><div><strong>19<small>/30 min</small></strong><span>Exercise</span></div></li>
+                                <li><i class="dot stand"></i><div><strong>9<small>/10 hr</small></strong><span>Stand</span></div></li>
+                            </ul>
+                        </div>
+
+                        <div class="mini-grid">
+                            <div class="mini steps"><i class="fa-solid fa-shoe-prints"></i><strong id="steps">7,842</strong><span>Steps</span><div class="bar"><i style="width:78%"></i></div></div>
+                            <div class="mini water"><i class="fa-solid fa-droplet"></i><strong><span id="water">5</span>/8</strong><span>Glasses</span><button class="add-water" id="add-water" aria-label="Add a glass of water"><i class="fa-solid fa-plus"></i></button></div>
+                            <div class="mini heart"><i class="fa-solid fa-heart"></i><strong><span id="bpm">72</span> bpm</strong><span>Heart rate</span><svg class="pulse-line" viewBox="0 0 100 24"><polyline points="0,12 20,12 26,4 32,20 38,12 60,12 66,2 72,22 78,12 100,12"/></svg></div>
+                            <div class="mini sleep"><i class="fa-solid fa-moon"></i><strong>7h 20m</strong><span>Sleep</span></div>
+                        </div>
+
+                        <div class="section-title"><h3>Today's plan</h3><button data-go="workouts">See all</button></div>
+                        <div class="today-card" data-start="0">
+                            <div><span class="chip-sm">Strength · 25 min</span><h4>Full Body Burn</h4><p>6 exercises · 310 kcal</p></div>
+                            <button class="play" aria-label="Start workout"><i class="fa-solid fa-play"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- WORKOUTS -->
+                    <div class="screen" data-screen="workouts">
+                        <header class="app-head"><div><small>Choose your session</small><h2>Workouts</h2></div><button class="icon-round" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></header>
+                        <div class="chips" id="w-chips">
+                            <button class="chip active" data-f="All">All</button><button class="chip" data-f="Strength">Strength</button><button class="chip" data-f="Cardio">Cardio</button><button class="chip" data-f="Yoga">Yoga</button>
+                        </div>
+                        <div class="w-list" id="w-list"></div>
+                    </div>
+
+                    <!-- STATS -->
+                    <div class="screen" data-screen="stats">
+                        <header class="app-head"><div><small>Your progress</small><h2>Statistics</h2></div></header>
+                        <div class="segment" id="segment"><button class="active" data-range="week">Week</button><button data-range="month">Month</button></div>
+                        <div class="chart-card">
+                            <div class="chart-top"><div><small>Calories burned</small><strong id="chart-total">3,240 kcal</strong></div><span class="trend"><i class="fa-solid fa-arrow-trend-up"></i> 12%</span></div>
+                            <div class="chart" id="chart"></div>
+                        </div>
+                        <div class="stat-row">
+                            <div><i class="fa-solid fa-fire"></i><strong>14</strong><span>Day streak</span></div>
+                            <div><i class="fa-solid fa-dumbbell"></i><strong>22</strong><span>Workouts</span></div>
+                            <div><i class="fa-solid fa-weight-scale"></i><strong>-2.4</strong><span>kg</span></div>
+                        </div>
+                    </div>
+
+                    <!-- PROFILE -->
+                    <div class="screen" data-screen="profile">
+                        <div class="profile-head">
+                            <div class="big-avatar">AK</div>
+                            <h2>Ayesha Khan</h2><p>Member since 2025 · Karachi</p>
+                        </div>
+                        <div class="goal-card">
+                            <label>Daily step goal <strong id="goal-val">10,000</strong></label>
+                            <input type="range" id="goal" min="4000" max="20000" step="500" value="10000">
+                        </div>
+                        <ul class="settings">
+                            <li><span><i class="fa-solid fa-moon"></i> Dark mode</span><label class="switch"><input type="checkbox" id="dark"><i></i></label></li>
+                            <li><span><i class="fa-solid fa-bell"></i> Workout reminders</span><label class="switch"><input type="checkbox" checked><i></i></label></li>
+                            <li><span><i class="fa-solid fa-heart-pulse"></i> Sync with health app</span><label class="switch"><input type="checkbox" checked><i></i></label></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Workout session overlay -->
+                <div class="session" id="session" aria-hidden="true">
+                    <button class="session-close" id="session-close" aria-label="Close"><i class="fa-solid fa-chevron-down"></i></button>
+                    <small id="s-cat">Strength</small>
+                    <h2 id="s-title">Full Body Burn</h2>
+                    <div class="timer">
+                        <svg viewBox="0 0 200 200"><circle class="t-track" cx="100" cy="100" r="88"/><circle class="t-ring" id="t-ring" cx="100" cy="100" r="88"/></svg>
+                        <div class="t-text"><strong id="t-time">00:40</strong><span id="t-ex">Jumping Jacks</span></div>
+                    </div>
+                    <div class="s-progress" id="s-progress"></div>
+                    <div class="s-controls">
+                        <button id="s-prev" aria-label="Previous exercise"><i class="fa-solid fa-backward-step"></i></button>
+                        <button id="s-play" class="big" aria-label="Pause"><i class="fa-solid fa-pause"></i></button>
+                        <button id="s-next" aria-label="Next exercise"><i class="fa-solid fa-forward-step"></i></button>
+                    </div>
+                </div>
+
+                <div class="toast" id="toast"></div>
+
+                <nav class="tabbar">
+                    <button class="active" data-go="home"><i class="fa-solid fa-house"></i><span>Home</span></button>
+                    <button data-go="workouts"><i class="fa-solid fa-dumbbell"></i><span>Workouts</span></button>
+                    <button data-go="stats"><i class="fa-solid fa-chart-simple"></i><span>Stats</span></button>
+                    <button data-go="profile"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <footer class="credit">Designed &amp; developed by <a href="https://saconsultancy.pk/futurevision/" target="_blank" rel="noopener">Future Vision Enterprises</a> · Concept project</footer>
+    <script src="app.js"></script>
+</body>
+</html>
