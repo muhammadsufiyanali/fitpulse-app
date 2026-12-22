@@ -20,4 +20,4 @@ Then open http://localhost:8000
 Import this repository into Vercel with the Framework preset set to **Other**.
 
 ---
-Designed & developed by **Future Vision Enterprises (SMC-Pvt) Ltd** · https://saconsultancy.pk/futurevision/
+Designed & developed by **Future Vision Technologies (SMC-Pvt) Ltd** · https://saconsultancy.pk/futurevision/
